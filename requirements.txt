@@ -3,3 +3,4 @@ scipy>=1.10,<2.0
 scikit-learn>=1.2,<2.0
 pandas>=2.0,<3.0
 matplotlib>=3.7,<4.0
+transformers>=4.32,<5.0

@@ -63,11 +63,30 @@ example.
 
 ## Data exploration
 
-Open `notebooks/data_exploration.ipynb` from the repository root or
-`notebooks/` for summaries of prompt lengths, catalog and review text cues,
-review timestamps, temporal language, metadata coverage, and review
-characteristics. Its text-match examples provide context for interpreting
-carrier, store-name, and color mentions.
+Run `notebooks/data_exploration.ipynb` from the repository root or
+`notebooks/`. The notebook loads only `catalog.json` and `train_gold.json`;
+it does not read `test_queries.json`. Prompt lengths, carrier/store-name and
+color mentions, review timestamps, temporal language, metadata coverage, and
+review characteristics are explored using the catalog and training data.
+Catalog item-ID mentions are also checked in training reviews and compared
+with their known target IDs.
+
+WordPiece statistics use `google/electra-base-discriminator` with uncased
+tokenization (`do_lower_case=True`, vocabulary size 30,522). They include the
+title/store header, features and description separately and together, the full
+item string, and individual training review texts. Each reports the mean,
+p50/p90/p95/p99, and maximum. The tokenizer adds no special tokens and
+disables truncation, so long text is counted beyond 512 tokens. The first run
+downloads the tokenizer files from the Hugging Face model repository.
+
+| Text | p50 | p90 | p95 | p99 | max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Title \| Store | 36 | 52 | 56 | 64 | 155 |
+| Features | 160 | 336 | 385 | 486 | 1,625 |
+| Description | 42 | 268 | 346 | 462 | 4,169 |
+| Features + Description | 240 | 487 | 589 | 790 | 4,269 |
+| Full item string | 280 | 530 | 633 | 838 | 4,297 |
+| Individual training review | 61 | 196 | 276 | 508 | 4,025 |
 
 `notebooks/run_baselines.ipynb` is a notebook front end for the same reusable
 implementation; the shell script is convenient for running it non-interactively.

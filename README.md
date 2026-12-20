@@ -61,6 +61,82 @@ python3 scripts/run_baselines.py --mode random
 The supplied `notebooks/dummy_baseline.ipynb` is the original random baseline
 example.
 
+## Transformer-based models and final ranking
+
+The transformer pipeline has three retrieval stages:
+
+- Bi-Encoder and Late-Interaction Encoder use `google/electra-base-discriminator`.
+- Cross-Encoder uses `cross-encoder/qnli-electra-base` and reranks the
+  Late-Interaction top-100 candidates.
+- A category compatibility model and a review-credibility reranker calibrate
+  the Cross-Encoder scores. The final options are `category_only`,
+  `credibility_only`, and `category_credibility`.
+
+The training notebook is
+[`notebooks/train_transformer_based_models.ipynb`](./notebooks/train_transformer_based_models.ipynb).
+The command-line wrapper runs one selected model's notebook training cells;
+Cross-Encoder training creates its Bi-Encoder prerequisites when they are
+missing:
+
+```bash
+bash scripts/train_transformer_based_models.sh bi_encoder
+bash scripts/train_transformer_based_models.sh late_interaction_encoder
+bash scripts/train_transformer_based_models.sh cross_encoder
+```
+
+For inference of one model:
+
+```bash
+bash scripts/run_transformer_based_models.sh late_interaction
+bash scripts/run_transformer_based_models.sh cross_encoder
+```
+
+The one-machine final pipeline accepts either existing model/artifact files
+(`precomputed`) or reruns model training and inference (`retrain`). The default
+variant matches the category-plus-credibility result:
+
+```bash
+bash scripts/run_final_pipeline.sh precomputed category_credibility
+bash scripts/run_final_pipeline.sh retrain category_credibility
+```
+
+The pipeline creates full test and validation Cross-Encoder logits without
+sharding, builds category features, trains the validation credibility
+reranker, and writes
+`submissions/2026952442_final_<variant>.csv`; its manifest is regenerated
+alongside the CSV. The CSV and manifest are generated outputs, not required
+inputs to reproduce the pipeline.
+`precomputed` mode requires the test logits, category features when the chosen
+variant uses them, and the corresponding
+`processed_data/credibility/fold_models_<variant>.json`. `retrain` mode creates
+those files from the available checkpoints and labeled data. Checkpoints and
+intermediate artifacts are saved under `checkpoints/` and `processed_data/`
+so they remain available in the working directory.
+
+Files over GitHub's 100 MB limit are stored in the
+[Drive archive](https://drive.google.com/drive/folders/161Ft1gMQfy3Mg5073rIvUg9o093BCRhl?usp=drive_link).
+Place each file at its repository-relative path before running the relevant
+model inference:
+
+- `checkpoints/bi_encoder/model.safetensors`
+- `checkpoints/late_interaction/encoder/model.safetensors`
+- `checkpoints/cross_encoder/model.safetensors`
+- `processed_data/cat_guesser/best_category_model.pt`
+- `processed_data/cat_guesser/cat_features_test.npz`
+
+The compact model configuration/tokenizer files, merged CE logits, validation
+features, and credibility fold bundle are kept in the repository. The large
+category checkpoint is retained as a trained model artifact; `precomputed`
+mode reads the saved test features directly, while `retrain` recreates the
+category model and those features.
+
+The credibility trainer also writes out-of-fold validation scores to
+`processed_data/credibility/oof_<variant>.npz`. Run
+[`notebooks/final_results_analysis.ipynb`](./notebooks/final_results_analysis.ipynb)
+after training to inspect one top-10 success and one failure using validation
+reviews, gold products, and ranked alternatives. The notebook does not load or
+analyze test queries.
+
 ## Data exploration
 
 Run `notebooks/data_exploration.ipynb` from the repository root or

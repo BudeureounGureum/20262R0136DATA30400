@@ -57,4 +57,5 @@ processed_data/credibility/*
 !checkpoints/artifacts/stage1_val_candidates.json
 !checkpoints/bi_encoder/stage1_val_candidates.json
 !tests/
+tests/*
 !tests/test_final_submission.py

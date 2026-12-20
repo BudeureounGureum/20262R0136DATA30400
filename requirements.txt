@@ -3,4 +3,7 @@ scipy>=1.10,<2.0
 scikit-learn>=1.2,<2.0
 pandas>=2.0,<3.0
 matplotlib>=3.7,<4.0
+torch>=2.0
 transformers>=4.32,<5.0
+tqdm>=4.65
+safetensors>=0.3

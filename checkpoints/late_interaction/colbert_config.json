@@ -1,0 +1,14 @@
+{
+  "base_encoder": "google/electra-base-discriminator",
+  "dim": 128,
+  "bias": false,
+  "do_query_expansion": false,
+  "similarity": "MeanMaxSim",
+  "max_item_tokens": 1024,
+  "save_dtype": "fp32",
+  "epoch": 4,
+  "train_loss": 1.56211194896698,
+  "val_subset_best_mode": "mean",
+  "val_subset_R10": 0.466,
+  "val_subset_MRR10": 0.22914206349206348
+}

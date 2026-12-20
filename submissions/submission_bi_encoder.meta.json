@@ -1,0 +1,22 @@
+{
+  "model_name": "bi_encoder",
+  "model_type": "bi_encoder",
+  "checkpoint_dir": "/home/ec2-user/SageMaker/checkpoints/bi_encoder/best",
+  "submission_path": "/home/ec2-user/SageMaker/submissions/submission_bi_encoder.csv",
+  "n_catalog_items": 50000,
+  "n_test_queries": 19858,
+  "non_five_review_queries": 0,
+  "empty_review_queries": 0,
+  "agg_mode": "logsumexp",
+  "agg_mode_source": "cli",
+  "export_agg_mode": "logsumexp",
+  "candidates_exported": "/home/ec2-user/SageMaker/processed_data/candidates_bi_encoder_top100.json",
+  "candidates_used": null,
+  "bi_item_dedup": "max",
+  "ce_chunk_mode": null,
+  "ce_clamp_c": null,
+  "seed": 42,
+  "device": "cuda",
+  "precision": "torch.bfloat16",
+  "elapsed_seconds": 425.9
+}

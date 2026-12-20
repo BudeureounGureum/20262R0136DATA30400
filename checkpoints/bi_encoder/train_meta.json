@@ -1,0 +1,9 @@
+{
+  "epoch": 5,
+  "train_loss": 2.7415851259988453,
+  "val_subset_best_mode": "cosine_mean",
+  "val_subset_R10": 0.15,
+  "val_subset_MRR10": 0.05696825396825397,
+  "val_subset_R50": 0.428,
+  "val_subset_stage1_best_mode_r50": "logsumexp"
+}

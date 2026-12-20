@@ -1,0 +1,8 @@
+{
+  "epoch": 3,
+  "train_loss": 0.9096533014252782,
+  "val_subset_best_agg": "logsumexp",
+  "val_subset_R10": 0.378,
+  "val_subset_MRR10": 0.25472698412698414,
+  "loss_type": "listwise"
+}

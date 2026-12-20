@@ -124,6 +124,23 @@ model inference:
 - `processed_data/cat_guesser/best_category_model.pt`
 - `processed_data/cat_guesser/cat_features_test.npz`
 
+This can be achieved using the following command from the repository root:
+
+```bash
+pip install gdown && \
+gdown --folder "https://drive.google.com/drive/folders/161Ft1gMQfy3Mg5073rIvUg9o093BCRhl?usp=drive_link" -O _tmp_drive && \
+mkdir -p ./checkpoints/bi_encoder && \
+mkdir -p ./checkpoints/cross_encoder && \
+mkdir -p ./checkpoints/late_interaction/encoder && \
+mkdir -p ./processed_data/cat_guesser && \
+mv _tmp_drive/be_model.safetensors ./checkpoints/bi_encoder/model.safetensors && \
+mv _tmp_drive/ce_model.safetensors ./checkpoints/cross_encoder/model.safetensors && \
+mv _tmp_drive/li_model.safetensors ./checkpoints/late_interaction/encoder/model.safetensors && \
+mv _tmp_drive/cat_features_test.npz ./processed_data/cat_guesser && \
+mv _tmp_drive/best_category_model.pt ./processed_data/cat_guesser && \
+rmdir _tmp_drive
+```
+
 The compact model configuration/tokenizer files, merged CE logits, validation
 features, and credibility fold bundle are kept in the repository. The large
 category checkpoint is retained as a trained model artifact; `precomputed`
